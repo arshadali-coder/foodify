@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foodify – Faster. Fresher. Delivered.</title>
+  <meta name="description" content="Foodify is the fastest food delivery app for students and working professionals. Safe, affordable, and always on time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">🍜</span>
+        <span class="logo-text">Foodify</span>
+      </a>
+
+      <div class="nav-location" id="locationBtn">
+        <span class="location-pin">📍</span>
+        <div class="location-text">
+          <span class="location-label">Deliver to</span>
+          <span class="location-city">Select Location <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg></span>
+        </div>
+      </div>
+
+      <div class="nav-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search for restaurants, cuisines..." id="searchInput" />
+      </div>
+
+      <div class="nav-links">
+        <a href="#" class="nav-link">Sign In</a>
+        <a href="#" class="nav-link cart-btn" id="cartBtn">
+          🛒 Cart
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-circles">
+      <div class="circle c1"></div>
+      <div class="circle c2"></div>
+      <div class="circle c3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>🚀</span> Now delivering in 25 minutes
+      </div>
+      <h1 class="hero-title">
+        Hunger can't wait.<br />
+        <span class="gradient-text">Neither do we.</span>
+      </h1>
+      <p class="hero-subtitle">Order from 500+ restaurants near you. Fresh, fast, and always affordable.</p>
+
+      <div class="hero-search-bar">
+        <span class="hero-loc-icon">📍</span>
+        <input type="text" placeholder="Enter your delivery location..." class="hero-input" id="heroInput" />
+        <button class="hero-btn" onclick="scrollToSection('restaurants')">Find Food</button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Restaurants</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">25 min</span>
+          <span class="stat-label">Avg. Delivery</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">4.8★</span>
+          <span class="stat-label">Avg. Rating</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="food-showcase">
+        <div class="food-card-float fc1">🍕</div>
+        <div class="food-card-float fc2">🍔</div>
+        <div class="food-card-float fc3">🍜</div>
+        <div class="food-card-float fc4">🌮</div>
+        <div class="food-card-float fc5">🍣</div>
+        <div class="central-plate">
+          <div class="plate-ring"></div>
+          <div class="plate-emoji">🍱</div>
+        </div>
+        <div class="delivery-badge-float">
+          <span>🛵</span> On the way!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CATEGORIES ====== -->
+  <section class="categories-section" id="categories">
+    <div class="container">
+      <h2 class="section-title">What are you craving?</h2>
+      <div class="categories-scroll">
+        <div class="cat-chip active" onclick="filterCategory('all')">All</div>
+        <div class="cat-chip" onclick="filterCategory('biryani')">🍛 Biryani</div>
+        <div class="cat-chip" onclick="filterCategory('pizza')">🍕 Pizza</div>
+        <div class="cat-chip" onclick="filterCategory('burger')">🍔 Burgers</div>
+        <div class="cat-chip" onclick="filterCategory('chinese')">🥢 Chinese</div>
+        <div class="cat-chip" onclick="filterCategory('indian')">🫓 Indian</div>
+        <div class="cat-chip" onclick="filterCategory('sushi')">🍣 Sushi</div>
+        <div class="cat-chip" onclick="filterCategory('dessert')">🍰 Desserts</div>
+        <div class="cat-chip" onclick="filterCategory('drinks')">🥤 Drinks</div>
+        <div class="cat-chip" onclick="filterCategory('healthy')">🥗 Healthy</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== OFFERS BANNER ====== -->
+  <section class="offers-section">
+    <div class="container">
+      <div class="offers-grid">
+        <div class="offer-card offer-orange">
+          <div class="offer-text">
+            <span class="offer-tag">LIMITED TIME</span>
+            <h3>50% OFF on first order!</h3>
+            <p>Use code <strong>FOODIFY50</strong></p>
+            <button class="offer-btn">Grab Deal</button>
+          </div>
+          <div class="offer-emoji">🎉</div>
+        </div>
+        <div class="offer-card offer-purple">
+          <div class="offer-text">
+            <span class="offer-tag">FREE DELIVERY</span>
+            <h3>Orders above ₹299</h3>
+            <p>No delivery charges all week</p>
+            <button class="offer-btn">Order Now</button>
+          </div>
+          <div class="offer-emoji">🚀</div>
+        </div>
+        <div class="offer-card offer-green">
+          <div class="offer-text">
+            <span class="offer-tag">NEW</span>
+            <h3>Foodify+ Membership</h3>
+            <p>Unlimited free delivery</p>
+            <button class="offer-btn">Try Free</button>
+          </div>
+          <div class="offer-emoji">⭐</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== RESTAURANTS ====== -->
+  <section class="restaurants-section" id="restaurants">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Popular Restaurants <span class="title-emoji">🔥</span></h2>
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="sortRestaurants('rating')">Top Rated</button>
+          <button class="filter-tab" onclick="sortRestaurants('delivery')">Fast Delivery</button>
+          <button class="filter-tab" onclick="sortRestaurants('price')">Budget Friendly</button>
+        </div>
+      </div>
+
+      <div class="restaurants-grid" id="restaurantsGrid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== WHY FOODIFY ====== -->
+  <section class="why-section">
+    <div class="container">
+      <h2 class="section-title" style="color:#fff">Why choose Foodify?</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">⚡</div>
+          <h3>Lightning Fast</h3>
+          <p>Average delivery in just 25 minutes. We partner with the fastest riders in your city.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🛡️</div>
+          <h3>Hygiene Verified</h3>
+          <p>Every restaurant undergoes monthly hygiene audits. Eat safe, always.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">💰</div>
+          <h3>Best Prices</h3>
+          <p>Student-friendly pricing with daily deals, cashbacks, and exclusive discounts.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📍</div>
+          <h3>Live Tracking</h3>
+          <p>Real-time GPS tracking so you always know where your food is.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🌙</div>
+          <h3>Late Night</h3>
+          <p>Midnight cravings? We've got you covered. Open till 2 AM, every day.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🤝</div>
+          <h3>24/7 Support</h3>
+          <p>Got an issue? Our support team is always just a tap away, day or night.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== HOW IT WORKS ====== -->
+  <section class="how-section">
+    <div class="container">
+      <h2 class="section-title">How it works</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-icon">📍</div>
+          <h3>Set Location</h3>
+          <p>Enter your delivery address and discover restaurants near you.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-icon">🍽️</div>
+          <h3>Browse & Order</h3>
+          <p>Explore menus, customize your meal, and add to cart.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-icon">💳</div>
+          <h3>Pay Securely</h3>
+          <p>UPI, card, wallet — pay however you like, safely.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-icon">🛵</div>
+          <h3>Track & Enjoy</h3>
+          <p>Watch your order in real-time, then sit back and enjoy!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TESTIMONIALS ====== -->
+  <section class="testimonials-section">
+    <div class="container">
+      <h2 class="section-title">What our foodies say 💬</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-rating">★★★★★</div>
+          <p>"Ordered biryani at midnight and it arrived in 22 minutes! Absolutely wild. Foodify is unreal."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">A</div>
+            <div>
+              <strong>Aarav Mehta</strong>
+              <span>IIT Delhi Student</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card featured">
+          <div class="testimonial-rating">★★★★★</div>
+          <p>"Best food delivery app I've used. The hygiene rating system gives me so much confidence while ordering."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: #f97316;">P</div>
+            <div>
+              <strong>Priya Nair</strong>
+              <span>Software Engineer</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-rating">★★★★★</div>
+          <p>"Foodify+ membership is worth every penny. I save hundreds every month on delivery charges."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: #8b5cf6;">R</div>
+            <div>
+              <strong>Rohan Sharma</strong>
+              <span>Freelance Designer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== APP DOWNLOAD ====== -->
+  <section class="app-section">
+    <div class="container">
+      <div class="app-content">
+        <div class="app-text">
+          <h2>Get the Foodify App</h2>
+          <p>Order on the go with our blazing-fast mobile app. Exclusive in-app deals await!</p>
+          <div class="app-buttons">
+            <button class="app-btn" id="appStoreBtn">
+              <span class="app-btn-icon">🍎</span>
+              <div>
+                <span class="app-btn-small">Download on the</span>
+                <span class="app-btn-big">App Store</span>
+              </div>
+            </button>
+            <button class="app-btn" id="playStoreBtn">
+              <span class="app-btn-icon">▶️</span>
+              <div>
+                <span class="app-btn-small">Get it on</span>
+                <span class="app-btn-big">Google Play</span>
+              </div>
+            </button>
+          </div>
+        </div>
+        <div class="app-visual">
+          <div class="phone-mockup">
+            <div class="phone-screen">
+              <div class="phone-ui">
+                <div class="phone-header">🍜 Foodify</div>
+                <div class="phone-search">🔍 Search food...</div>
+                <div class="phone-items">
+                  <div class="phone-item">🍕 Pizza Palace <span>★4.8</span></div>
+                  <div class="phone-item">🍔 Burger Barn <span>★4.7</span></div>
+                  <div class="phone-item">🍛 Biryani Bros <span>★4.9</span></div>
+                </div>
+                <div class="phone-order-btn">Order Now →</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <span class="logo-icon">🍜</span>
+            <span class="logo-text" style="color:#fff">Foodify</span>
+          </a>
+          <p>Faster. Fresher. Delivered. The food delivery app built for the modern hunger.</p>
+          <div class="social-links">
+            <a href="#" class="social-btn" title="Instagram">📸</a>
+            <a href="#" class="social-btn" title="Twitter">🐦</a>
+            <a href="#" class="social-btn" title="YouTube">▶️</a>
+            <a href="#" class="social-btn" title="LinkedIn">💼</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Careers</a>
+          <a href="#">Blog</a>
+          <a href="#">Newsroom</a>
+        </div>
+        <div class="footer-col">
+          <h4>For Diners</h4>
+          <a href="#">How it Works</a>
+          <a href="#">Foodify+</a>
+          <a href="#">Gift Cards</a>
+          <a href="#">Safety</a>
+        </div>
+        <div class="footer-col">
+          <h4>For Restaurants</h4>
+          <a href="#">Partner with Us</a>
+          <a href="#">Restaurant App</a>
+          <a href="#">Advertise</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Refund Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Foodify Technologies Pvt. Ltd. All rights reserved.</p>
+        <p>Made with ❤️ for food lovers everywhere.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====== CART PANEL ====== -->
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3>🛒 Your Order</h3>
+        <button class="cart-close" onclick="toggleCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <div class="cart-empty" id="cartEmpty">
+          <div class="cart-empty-icon">🛒</div>
+          <p>Your cart is empty</p>
+          <span>Add items to get started</span>
+        </div>
+      </div>
+      <div class="cart-footer" id="cartFooter" style="display:none">
+        <div class="cart-total">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <div class="cart-total">
+          <span>Delivery Fee</span>
+          <span style="color:#22c55e">FREE</span>
+        </div>
+        <div class="cart-total grand">
+          <span>Total</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== RESTAURANT MODAL ====== -->
+  <div class="modal-overlay" id="restaurantModal">
+    <div class="modal-content" id="modalContent">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+
+  <!-- ====== TOAST ====== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
